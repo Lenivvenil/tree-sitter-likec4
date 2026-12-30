@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - run: npm ci
+
+      - name: Generated parser matches grammar.js
+        run: |
+          npx tree-sitter generate
+          git diff --exit-code -- src/parser.c src/grammar.json src/node-types.json
+
+      - name: Corpus
+        run: npm test

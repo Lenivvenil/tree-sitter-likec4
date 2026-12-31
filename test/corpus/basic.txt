@@ -1,0 +1,32 @@
+==================
+model with a system, a description and a relation
+==================
+
+model {
+  customer = actor "Customer"
+  shop = system "Shop" {
+    description 'Sells things'
+  }
+  customer -> shop
+}
+
+---
+
+(source_file
+  (model_block
+    (element_declaration
+      name: (identifier)
+      kind: (identifier)
+      (string))
+    (element_declaration
+      name: (identifier)
+      kind: (identifier)
+      (string)
+      (element_body
+        (string)))
+    (relation
+      source: (fqn_ref
+        (identifier))
+      (arrow_directed)
+      target: (fqn_ref
+        (identifier)))))

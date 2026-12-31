@@ -6,7 +6,7 @@
   "main": "bindings/node",
   "keywords": ["parser", "tree-sitter", "likec4", "c4", "architecture"],
   "devDependencies": {
-    "tree-sitter-cli": "^0.25.0"
+    "tree-sitter-cli": "^0.27.3"
   },
   "scripts": {
     "generate": "tree-sitter generate",

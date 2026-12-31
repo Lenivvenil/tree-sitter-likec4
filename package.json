@@ -11,6 +11,8 @@
   "scripts": {
     "generate": "tree-sitter generate",
     "test": "tree-sitter test",
+    "test:coverage": "node test/coverage.js --min 95",
+    "test:upstream": "node test/upstream.js",
     "parse": "tree-sitter parse"
   }
 }

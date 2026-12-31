@@ -1,0 +1,257 @@
+======================
+an empty specification
+======================
+
+specification {
+}
+
+---
+
+(source_file
+  (specification_block))
+
+=================================
+element and deployment node kinds
+=================================
+
+specification {
+  element actor
+  element system {
+    title 'T'
+    description: "D"
+    technology 'Go';
+    notation 'N'
+    notes: 'Notes';
+    summary "S"
+    ;
+    style {
+      shape person
+    }
+  }
+  deploymentNode zone
+  deploymentNode vm {
+    title 'T'
+    description: "D"
+    technology 'Go';
+    notation 'N'
+    notes: 'Notes';
+    summary "S"
+    style { color green }
+  }
+}
+
+---
+
+(source_file
+  (specification_block
+    (element_kind_declaration
+      name: (identifier))
+    (element_kind_declaration
+      name: (identifier)
+      (string)
+      (string)
+      (string)
+      (string)
+      (string)
+      (string)
+      (style_block
+        (identifier)))
+    (deployment_node_kind_declaration
+      name: (identifier))
+    (deployment_node_kind_declaration
+      name: (identifier)
+      (string)
+      (string)
+      (string)
+      (string)
+      (string)
+      (string)
+      (style_block
+        (identifier)))))
+
+=======================================
+tags and relationship kinds with styles
+=======================================
+
+specification {
+  tag deprecated
+  tag critical {
+    color primary
+    shape cylinder;
+    border: dashed
+    opacity 25%
+    icon tech:postgresql
+    iconColor #ff00aa
+    iconSize lg
+    iconPosition: left;
+    multiple true
+    size 3
+    padding none
+    textSize sm
+    line dotted
+    head diamond
+    tail rgb(1, 2, 3)
+    title 'T'
+    description https://example.com/a
+    technology ./icons/a.svg
+    notation @icons/a.svg
+    notes rgba(1 2 3 0.5)
+    summary 'S'
+  }
+  relationship async {
+    multiple false
+  }
+  relationship uses {
+    color primary
+    shape cylinder;
+    border: dashed
+    opacity 25%
+    icon tech:postgresql
+    iconColor #ff00aa
+    iconSize lg
+    iconPosition: left;
+    multiple true
+    size 3
+    padding none
+    textSize sm
+    line dotted
+    head diamond
+    tail rgb(1, 2, 3)
+    title 'T'
+    description https://example.com/a
+    technology ./icons/a.svg
+    notation @icons/a.svg
+    notes rgba(1 2 3 0.5)
+    summary 'S'
+  }
+}
+
+---
+
+(source_file
+  (specification_block
+    (tag_declaration
+      name: (identifier))
+    (tag_declaration
+      name: (identifier)
+      (identifier)
+      (identifier)
+      (identifier)
+      (percentage)
+      (lib_icon)
+      (hex_color
+        (hex_digits))
+      (identifier)
+      (identifier)
+      (boolean)
+      (number)
+      (identifier)
+      (identifier)
+      (identifier)
+      (rgb_color
+        (number)
+        (number)
+        (number))
+      (string)
+      (uri_with_schema)
+      (uri_relative)
+      (uri_alias)
+      (rgba_color
+        (number)
+        (number)
+        (number)
+        (float))
+      (string))
+    (relationship_kind_declaration
+      name: (identifier)
+      (boolean))
+    (relationship_kind_declaration
+      name: (identifier)
+      (identifier)
+      (identifier)
+      (identifier)
+      (percentage)
+      (lib_icon)
+      (hex_color
+        (hex_digits))
+      (identifier)
+      (identifier)
+      (boolean)
+      (number)
+      (identifier)
+      (identifier)
+      (identifier)
+      (rgb_color
+        (number)
+        (number)
+        (number))
+      (string)
+      (uri_with_schema)
+      (uri_relative)
+      (uri_alias)
+      (rgba_color
+        (number)
+        (number)
+        (number)
+        (float))
+      (string))))
+
+========================
+colors in every notation
+========================
+
+specification {
+  color brand #F0A
+  color accent #11aa33ff
+  color fresh rgb(18, 52, 86)
+  color pale rgb(18 52 86)
+  color shade rgba(18, 52, 86, 0.5)
+  color glass rgba(18 52 86 50%)
+  color solid rgba(18, 52, 86, 1)
+}
+
+---
+
+(source_file
+  (specification_block
+    (color_declaration
+      name: (identifier)
+      (hex_color
+        (hex_digits)))
+    (color_declaration
+      name: (identifier)
+      (hex_color
+        (hex_digits)))
+    (color_declaration
+      name: (identifier)
+      (rgb_color
+        (number)
+        (number)
+        (number)))
+    (color_declaration
+      name: (identifier)
+      (rgb_color
+        (number)
+        (number)
+        (number)))
+    (color_declaration
+      name: (identifier)
+      (rgba_color
+        (number)
+        (number)
+        (number)
+        (float)))
+    (color_declaration
+      name: (identifier)
+      (rgba_color
+        (number)
+        (number)
+        (number)
+        (percentage)))
+    (color_declaration
+      name: (identifier)
+      (rgba_color
+        (number)
+        (number)
+        (number)
+        (number)))))

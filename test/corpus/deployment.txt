@@ -1,0 +1,158 @@
+=======================================
+nodes in both notations, with instances
+=======================================
+
+deployment {
+  zone eu 'Europe' #prod {
+    vm1 = vm 'VM 1' #prod {
+      instanceOf shop.api
+      db = instanceOf shop.db
+    }
+  }
+  eu -> us
+  ;
+}
+
+---
+
+(source_file
+  (deployment_block
+    (deployment_node
+      kind: (identifier)
+      name: (identifier)
+      (string)
+      (tags
+        (tag_ref
+          (identifier)))
+      (deployment_node
+        name: (identifier)
+        kind: (identifier)
+        (string)
+        (tags
+          (tag_ref
+            (identifier)))
+        (instance_of
+          (fqn_ref
+            (identifier)
+            (identifier)))
+        (instance_of
+          name: (identifier)
+          (fqn_ref
+            (identifier)
+            (identifier)))))
+    (deployment_relation
+      source: (fqn_ref
+        (identifier))
+      target: (fqn_ref
+        (identifier)))))
+
+====================
+everything in a node
+====================
+
+deployment {
+  vm vm1 {
+    #prod
+    title 'T'
+    description: "D"
+    technology 'Go';
+    notation 'N'
+    notes: 'Notes';
+    summary "S"
+    link https://example.com
+    icon tech:docker
+    style { color green }
+    metadata { cpu '4' }
+    vm inner
+    -> vm2
+    ;
+  }
+}
+
+---
+
+(source_file
+  (deployment_block
+    (deployment_node
+      kind: (identifier)
+      name: (identifier)
+      (tags
+        (tag_ref
+          (identifier)))
+      (string)
+      (string)
+      (string)
+      (string)
+      (string)
+      (string)
+      (link_property
+        (uri_with_schema))
+      (icon_property
+        (lib_icon))
+      (style_block
+        (identifier))
+      (metadata_block
+        (metadata_entry
+          key: (identifier)
+          (string)))
+      (deployment_node
+        kind: (identifier)
+        name: (identifier))
+      (deployment_relation
+        target: (fqn_ref
+          (identifier))))))
+
+======================================
+everything in a relation between nodes
+======================================
+
+deployment {
+  eu.vm1 -> us.vm1 'replicates' #async {
+    #prod
+    title 'T'
+    description: "D"
+    technology 'Go';
+    notation 'N'
+    notes: 'Notes';
+    summary "S"
+    link https://example.com
+    navigateTo replication
+    style { line solid }
+    metadata { lag '1s' }
+  }
+}
+
+---
+
+(source_file
+  (deployment_block
+    (deployment_relation
+      source: (fqn_ref
+        (identifier)
+        (identifier))
+      target: (fqn_ref
+        (identifier)
+        (identifier))
+      (string)
+      (tags
+        (tag_ref
+          (identifier)))
+      (tags
+        (tag_ref
+          (identifier)))
+      (string)
+      (string)
+      (string)
+      (string)
+      (string)
+      (string)
+      (link_property
+        (uri_with_schema))
+      (navigate_to
+        (identifier))
+      (style_block
+        (identifier))
+      (metadata_block
+        (metadata_entry
+          key: (identifier)
+          (string))))))

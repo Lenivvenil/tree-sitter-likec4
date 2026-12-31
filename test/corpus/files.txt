@@ -1,0 +1,78 @@
+===========================
+imports, icons and comments
+===========================
+
+// a line comment
+import { shop, payments } from '../shared/model.c4'
+/* a block
+   comment **/
+likec4lib {
+  icons {
+    tech:go
+    aws:lambda
+  }
+}
+
+---
+
+(source_file
+  (comment)
+  (import_statement
+    (identifier)
+    (identifier)
+    (string))
+  (comment)
+  (likec4lib_block
+    (lib_icon)
+    (lib_icon)))
+
+====================================
+strings with escapes and line breaks
+====================================
+
+model {
+  a = system 'it\'s' "say \"hi\"" 'two
+  lines'
+}
+
+---
+
+(source_file
+  (model_block
+    (element_declaration
+      name: (identifier)
+      kind: (identifier)
+      (string)
+      (string)
+      (string))))
+
+===================================
+keywords and hyphens in identifiers
+===================================
+
+model {
+  my-shop = system
+  _private = system
+  models = system
+  my-shop -> _private
+}
+
+---
+
+(source_file
+  (model_block
+    (element_declaration
+      name: (identifier)
+      kind: (identifier))
+    (element_declaration
+      name: (identifier)
+      kind: (identifier))
+    (element_declaration
+      name: (identifier)
+      kind: (identifier))
+    (relation
+      source: (fqn_ref
+        (identifier))
+      (arrow_directed)
+      target: (fqn_ref
+        (identifier)))))

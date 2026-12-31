@@ -1,0 +1,118 @@
+================
+predicate groups
+================
+
+global {
+  predicateGroup common {
+    include *
+    exclude mail
+  }
+  dynamicPredicateGroup steps {
+    include shop
+    exclude mail
+  }
+}
+
+---
+
+(source_file
+  (global_block
+    (predicate_group
+      name: (identifier)
+      (include_statement
+        (wildcard))
+      (exclude_statement
+        (element_ref
+          (fqn_ref
+            (identifier)))))
+    (dynamic_predicate_group
+      name: (identifier)
+      (include_statement
+        (element_ref
+          (fqn_ref
+            (identifier))))
+      (exclude_statement
+        (element_ref
+          (fqn_ref
+            (identifier)))))))
+
+======
+styles
+======
+
+global {
+  style theme *, shop, shop.*, element.kind = system {
+    color primary
+    shape cylinder;
+    border: dashed
+    opacity 25%
+    icon tech:postgresql
+    iconColor #ff00aa
+    iconSize lg
+    iconPosition: left;
+    multiple true
+    size 3
+    padding none
+    textSize sm
+    line dotted
+    head diamond
+    tail rgb(1, 2, 3)
+    title 'T'
+    description https://example.com/a
+    technology ./icons/a.svg
+    notation @icons/a.svg
+    notes rgba(1 2 3 0.5)
+    summary 'S'
+  }
+  styleGroup themes {
+    style * { color muted }
+  }
+}
+
+---
+
+(source_file
+  (global_block
+    (global_style
+      name: (identifier)
+      (wildcard)
+      (fqn_ref
+        (identifier))
+      (descendant_ref
+        (fqn_ref
+          (identifier)))
+      (element_filter
+        (identifier))
+      (identifier)
+      (identifier)
+      (identifier)
+      (percentage)
+      (lib_icon)
+      (hex_color
+        (hex_digits))
+      (identifier)
+      (identifier)
+      (boolean)
+      (number)
+      (identifier)
+      (identifier)
+      (identifier)
+      (rgb_color
+        (number)
+        (number)
+        (number))
+      (string)
+      (uri_with_schema)
+      (uri_relative)
+      (uri_alias)
+      (rgba_color
+        (number)
+        (number)
+        (number)
+        (float))
+      (string))
+    (global_style_group
+      name: (identifier)
+      (view_style_rule
+        (wildcard)
+        (identifier)))))

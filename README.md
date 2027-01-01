@@ -6,7 +6,7 @@
 
 ## Status
 
-The grammar does not cover all of the current LikeC4 syntax. Of the 125 `.c4` files in LikeC4 v1.62.0 it parses 82 without an error. The other 43 are listed in [`test/upstream-gaps.txt`](test/upstream-gaps.txt), most of the missing constructs in [#2](https://github.com/Lenivvenil/tree-sitter-likec4/issues/2). Tree-sitter recovers from an error, so an editor still highlights the rest of such a file.
+The grammar does not cover all of the current LikeC4 syntax. Of the 125 `.c4` files in LikeC4 v1.62.0 it parses 98 without an error. The other 27 are listed in [`test/upstream-gaps.txt`](test/upstream-gaps.txt), most of the missing constructs in [#2](https://github.com/Lenivvenil/tree-sitter-likec4/issues/2). Tree-sitter recovers from an error, so an editor still highlights the rest of such a file.
 
 A known bug gives a wrong tree without an error: two triple-quoted strings in one file, `'''` or `"""`, are read as one string, together with everything between them. [#1](https://github.com/Lenivvenil/tree-sitter-likec4/pull/1) works on it.
 

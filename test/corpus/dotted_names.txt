@@ -1,0 +1,97 @@
+===========================================
+dotted names on both sides, next to a line break
+===========================================
+
+model {
+  shop.api -> payments.api
+  shop.api.v1 <-> payments
+  a .uses payments.api
+  a.b .uses c
+  shop = system {
+    -> payments.api
+    this -> payments.api 'pays'
+  }
+}
+
+---
+
+(source_file
+  (model_block
+    (relation
+      source: (fqn_ref
+        (identifier)
+        (identifier))
+      (arrow_directed)
+      target: (fqn_ref
+        (identifier)
+        (identifier)))
+    (relation
+      source: (fqn_ref
+        (identifier)
+        (identifier)
+        (identifier))
+      (arrow_bidirectional)
+      target: (fqn_ref
+        (identifier)))
+    (relation
+      source: (fqn_ref
+        (identifier))
+      (dot_relation
+        kind: (identifier))
+      target: (fqn_ref
+        (identifier)
+        (identifier)))
+    (relation
+      source: (fqn_ref
+        (identifier)
+        (identifier))
+      (dot_relation
+        kind: (identifier))
+      target: (fqn_ref
+        (identifier)))
+    (element_declaration
+      name: (identifier)
+      kind: (identifier)
+      (element_body
+        (relation
+          (arrow_directed)
+          target: (fqn_ref
+            (identifier)
+            (identifier)))
+        (relation
+          (arrow_directed)
+          target: (fqn_ref
+            (identifier)
+            (identifier))
+          (string))))))
+
+=====================
+extend dotted names
+=====================
+
+model {
+  extend shop.api {
+    component cart
+  }
+  extend shop.api -> payments.api
+}
+
+---
+
+(source_file
+  (model_block
+    (extend_element
+      (fqn_ref
+        (identifier)
+        (identifier))
+      (element_declaration
+        kind: (identifier)
+        name: (identifier)))
+    (extend_relation
+      (fqn_ref
+        (identifier)
+        (identifier))
+      (arrow_directed)
+      (fqn_ref
+        (identifier)
+        (identifier)))))

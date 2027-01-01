@@ -613,10 +613,11 @@ module.exports = grammar({
 
     tag_ref: ($) => seq("#", $.identifier),
 
+    // No space before the dot: `a.uses b` is a name, `a .uses b` is a relation of the kind `uses`.
     fqn_ref: ($) =>
       prec.left(
         PREC.DOT,
-        seq($.identifier, repeat(seq(".", $.identifier))),
+        seq($.identifier, repeat(seq(token.immediate("."), $.identifier))),
       ),
 
     _uri: ($) => choice($.uri_with_schema, $.uri_relative, $.uri_alias),

@@ -6,7 +6,8 @@
 //   - every kind of child that a node can have, for example `tags` inside `relation`
 //   - every keyword and punctuation token, for example "navigateTo"
 // An item is covered when it occurs in the syntax tree of at least one corpus case. `npm test`
-// checks that those trees are right; this script checks that nothing is left without a case.
+// checks that those trees are right; this script checks that nothing is left without a case. It does
+// not look inside a token: the quotes of a string or the forms of a comment count as one item.
 //
 // Usage: node test/coverage.js [--min PERCENT]    prints what is missing, exits 1 below PERCENT
 const { execFileSync } = require("node:child_process");

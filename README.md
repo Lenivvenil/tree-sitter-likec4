@@ -6,7 +6,9 @@
 
 ## Status
 
-The grammar does not cover all of the current LikeC4 syntax. Of the 125 `.c4` files in LikeC4 v1.62.0 it parses 82 without an error. The other 43 are listed in [`test/upstream-gaps.txt`](test/upstream-gaps.txt), the missing constructs in [#2](https://github.com/Lenivvenil/tree-sitter-likec4/issues/2). Tree-sitter recovers from an error, so an editor still highlights the rest of such a file.
+The grammar does not cover all of the current LikeC4 syntax. Of the 125 `.c4` files in LikeC4 v1.62.0 it parses 82 without an error. The other 43 are listed in [`test/upstream-gaps.txt`](test/upstream-gaps.txt), most of the missing constructs in [#2](https://github.com/Lenivvenil/tree-sitter-likec4/issues/2). Tree-sitter recovers from an error, so an editor still highlights the rest of such a file.
+
+A known bug gives a wrong tree without an error: two triple-quoted strings in one file, `'''` or `"""`, are read as one string, together with everything between them. [#1](https://github.com/Lenivvenil/tree-sitter-likec4/pull/1) works on it.
 
 The parser is not published to npm or any other registry, and there are no language bindings yet. Editors build it from `src/`.
 
@@ -38,7 +40,7 @@ An editor needs three things:
 
 - the repository and a commit: the generated parser is in `src/parser.c`, there is no external scanner
 - the language name `likec4` and the file extension `.c4`
-- queries: take the ones of LikeC4 for Zed as a starting point, capture names differ between editors
+- queries: start from the ones in LikeC4 for Zed. Capture names differ between editors
 
 Pin the commit. Node names can change until the first release.
 
@@ -54,7 +56,7 @@ npm run test:upstream      # parses the files of the LikeC4 repository; needs gi
 
 `src/` is generated but checked in, because editors build the grammar from it. Commit `grammar.js` and `src/` together. CI fails when they differ.
 
-`test:coverage` does not count lines, a grammar has none that run. It counts what the parser can produce according to `src/node-types.json`: every node, every kind of child inside a node, every keyword. CI requires a corpus case for 95% of them.
+`test:coverage` does not count lines, because a grammar has no executable lines. It counts what the parser can produce according to `src/node-types.json`: every node, every kind of child inside a node, every keyword. CI requires a corpus case for 95% of them. It cannot see alternatives inside one token, for example the four ways to quote a string.
 
 `test:upstream` compares the files that fail with `test/upstream-gaps.txt`. It fails on a new error, and also when a listed file starts to parse. After an improvement run `node test/upstream.js --update` and commit the shorter list.
 

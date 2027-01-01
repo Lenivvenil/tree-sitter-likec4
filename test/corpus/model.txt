@@ -1,0 +1,470 @@
+==================================
+elements in both notations, nested
+==================================
+
+model {
+  actor customer
+  system shop 'Shop' 'Sells things' 'Go' #critical #v2 {
+    component api
+    db = component 'Database' #critical
+  }
+  ;
+}
+
+---
+
+(source_file
+  (model_block
+    (element_declaration
+      kind: (identifier)
+      name: (identifier))
+    (element_declaration
+      kind: (identifier)
+      name: (identifier)
+      (string)
+      (string)
+      (string)
+      (tags
+        (tag_ref
+          (identifier))
+        (tag_ref
+          (identifier)))
+      (element_body
+        (element_declaration
+          kind: (identifier)
+          name: (identifier))
+        (element_declaration
+          name: (identifier)
+          kind: (identifier)
+          (string)
+          (tags
+            (tag_ref
+              (identifier))))))))
+
+=============================
+everything in an element body
+=============================
+
+model {
+  shop = system {
+    #critical
+    title 'T'
+    description: "D"
+    technology 'Go';
+    notation 'N'
+    notes: 'Notes';
+    summary "S"
+    link https://example.com/shop
+    link ./docs/shop.md 'Docs'
+    link @docs/shop.md
+    icon tech:go
+    icon https://example.com/icon.svg
+    icon ../icons/shop.svg
+    icon @icons/shop.svg
+    icon none
+    style {
+      color primary
+      shape cylinder;
+      border: dashed
+      opacity 25%
+      icon tech:postgresql
+      iconColor #ff00aa
+      iconSize lg
+      iconPosition: left;
+      multiple true
+      size 3
+      padding none
+      textSize sm
+      line dotted
+      head diamond
+      tail rgb(1, 2, 3)
+      title 'T'
+      description https://example.com/a
+      technology ./icons/a.svg
+      notation @icons/a.svg
+      notes rgba(1 2 3 0.5)
+      summary 'S'
+    }
+    metadata {
+      owner 'Team A'
+      regions: ['eu', 'us',];
+    }
+    -> payments
+    ;
+  }
+}
+
+---
+
+(source_file
+  (model_block
+    (element_declaration
+      name: (identifier)
+      kind: (identifier)
+      (element_body
+        (tags
+          (tag_ref
+            (identifier)))
+        (string)
+        (string)
+        (string)
+        (string)
+        (string)
+        (string)
+        (link_property
+          (uri_with_schema))
+        (link_property
+          (uri_relative)
+          (string))
+        (link_property
+          (uri_alias))
+        (icon_property
+          (lib_icon))
+        (icon_property
+          (uri_with_schema))
+        (icon_property
+          (uri_relative))
+        (icon_property
+          (uri_alias))
+        (icon_property)
+        (style_block
+          (identifier)
+          (identifier)
+          (identifier)
+          (percentage)
+          (lib_icon)
+          (hex_color
+            (hex_digits))
+          (identifier)
+          (identifier)
+          (boolean)
+          (number)
+          (identifier)
+          (identifier)
+          (identifier)
+          (rgb_color
+            (number)
+            (number)
+            (number))
+          (string)
+          (uri_with_schema)
+          (uri_relative)
+          (uri_alias)
+          (rgba_color
+            (number)
+            (number)
+            (number)
+            (float))
+          (string))
+        (metadata_block
+          (metadata_entry
+            key: (identifier)
+            (string))
+          (metadata_entry
+            key: (identifier)
+            (metadata_array
+              (string)
+              (string))))
+        (relation
+          (arrow_directed)
+          target: (fqn_ref
+            (identifier)))))))
+
+===========
+every arrow
+===========
+
+model {
+  a -> b
+  a <- b
+  a <-> b
+  a -[async]-> b
+  a .uses b
+}
+
+---
+
+(source_file
+  (model_block
+    (relation
+      source: (fqn_ref
+        (identifier))
+      (arrow_directed)
+      target: (fqn_ref
+        (identifier)))
+    (relation
+      source: (fqn_ref
+        (identifier))
+      (arrow_backward)
+      target: (fqn_ref
+        (identifier)))
+    (relation
+      source: (fqn_ref
+        (identifier))
+      (arrow_bidirectional)
+      target: (fqn_ref
+        (identifier)))
+    (relation
+      source: (fqn_ref
+        (identifier))
+      (arrow_typed
+        kind: (identifier))
+      target: (fqn_ref
+        (identifier)))
+    (relation
+      source: (fqn_ref
+        (identifier))
+      (dot_relation
+        kind: (identifier))
+      target: (fqn_ref
+        (identifier)))))
+
+=================================
+this and it as ends of a relation
+=================================
+
+model {
+  shop = system {
+    this -> payments
+    it -> payments
+    payments -> this
+    payments -> it
+    -> payments
+  }
+}
+
+---
+
+(source_file
+  (model_block
+    (element_declaration
+      name: (identifier)
+      kind: (identifier)
+      (element_body
+        (relation
+          (arrow_directed)
+          target: (fqn_ref
+            (identifier)))
+        (relation
+          (arrow_directed)
+          target: (fqn_ref
+            (identifier)))
+        (relation
+          source: (fqn_ref
+            (identifier))
+          (arrow_directed))
+        (relation
+          source: (fqn_ref
+            (identifier))
+          (arrow_directed))
+        (relation
+          (arrow_directed)
+          target: (fqn_ref
+            (identifier)))))))
+
+========================
+everything in a relation
+========================
+
+model {
+  shop -> payments 'pays' 'over HTTP' #critical {
+    #v2
+    title 'T'
+    description: "D"
+    technology 'Go';
+    notation 'N'
+    notes: 'Notes';
+    summary "S"
+    link https://example.com/contract 'Contract'
+    navigateTo checkout
+    style {
+      line solid
+    }
+    metadata {
+      protocol 'https'
+    }
+    ;
+  }
+}
+
+---
+
+(source_file
+  (model_block
+    (relation
+      source: (fqn_ref
+        (identifier))
+      (arrow_directed)
+      target: (fqn_ref
+        (identifier))
+      (string)
+      (string)
+      (tags
+        (tag_ref
+          (identifier)))
+      (tags
+        (tag_ref
+          (identifier)))
+      (string)
+      (string)
+      (string)
+      (string)
+      (string)
+      (string)
+      (link_property
+        (uri_with_schema)
+        (string))
+      (navigate_to
+        (identifier))
+      (style_block
+        (identifier))
+      (metadata_block
+        (metadata_entry
+          key: (identifier)
+          (string))))))
+
+=================
+extend an element
+=================
+
+model {
+  extend shop {
+    #critical
+    title 'T'
+    description: "D"
+    technology 'Go';
+    notation 'N'
+    notes: 'Notes';
+    summary "S"
+    component cart
+    cart -> api
+    link https://example.com
+    icon tech:react
+    style { shape browser }
+    metadata { tier 'gold' }
+  }
+}
+
+---
+
+(source_file
+  (model_block
+    (extend_element
+      (fqn_ref
+        (identifier))
+      (tags
+        (tag_ref
+          (identifier)))
+      (string)
+      (string)
+      (string)
+      (string)
+      (string)
+      (string)
+      (element_declaration
+        kind: (identifier)
+        name: (identifier))
+      (relation
+        source: (fqn_ref
+          (identifier))
+        (arrow_directed)
+        target: (fqn_ref
+          (identifier)))
+      (link_property
+        (uri_with_schema))
+      (icon_property
+        (lib_icon))
+      (style_block
+        (identifier))
+      (metadata_block
+        (metadata_entry
+          key: (identifier)
+          (string))))))
+
+=================
+extend a relation
+=================
+
+model {
+  extend shop -> payments
+  extend a <- b
+  extend a <-> b
+  extend a -[async]-> b
+  extend a .uses b
+  extend shop -> payments 'pays' {
+    #critical
+    title 'T'
+    description: "D"
+    technology 'Go';
+    notation 'N'
+    notes: 'Notes';
+    summary "S"
+    link https://example.com
+    navigateTo checkout
+    style { line solid }
+    metadata { tier 'gold' }
+  }
+}
+
+---
+
+(source_file
+  (model_block
+    (extend_relation
+      (fqn_ref
+        (identifier))
+      (arrow_directed)
+      (fqn_ref
+        (identifier)))
+    (extend_relation
+      (fqn_ref
+        (identifier))
+      (arrow_backward)
+      (fqn_ref
+        (identifier)))
+    (extend_relation
+      (fqn_ref
+        (identifier))
+      (arrow_bidirectional)
+      (fqn_ref
+        (identifier)))
+    (extend_relation
+      (fqn_ref
+        (identifier))
+      (arrow_typed
+        kind: (identifier))
+      (fqn_ref
+        (identifier)))
+    (extend_relation
+      (fqn_ref
+        (identifier))
+      (dot_relation
+        kind: (identifier))
+      (fqn_ref
+        (identifier)))
+    (extend_relation
+      (fqn_ref
+        (identifier))
+      (arrow_directed)
+      (fqn_ref
+        (identifier))
+      (string)
+      (tags
+        (tag_ref
+          (identifier)))
+      (string)
+      (string)
+      (string)
+      (string)
+      (string)
+      (string)
+      (link_property
+        (uri_with_schema))
+      (navigate_to
+        (identifier))
+      (style_block
+        (identifier))
+      (metadata_block
+        (metadata_entry
+          key: (identifier)
+          (string))))))

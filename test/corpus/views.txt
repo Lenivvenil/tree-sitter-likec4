@@ -1,0 +1,815 @@
+=======================================
+views with a name, a scope and a parent
+=======================================
+
+views 'Landscape' {
+  view {
+    include *
+  }
+  view index of shop.api extends base {
+    include *
+  }
+  deployment view production {
+    include *
+  }
+}
+
+---
+
+(source_file
+  (views_block
+    (string)
+    (view_declaration
+      (include_statement
+        (wildcard)))
+    (view_declaration
+      name: (identifier)
+      (fqn_ref
+        (identifier)
+        (identifier))
+      extends: (identifier)
+      (include_statement
+        (wildcard)))
+    (view_declaration
+      name: (identifier)
+      (include_statement
+        (wildcard)))))
+
+====================
+everything in a view
+====================
+
+views {
+  view index {
+    #overview
+    title 'T'
+    description: "D"
+    technology 'Go';
+    notation 'N'
+    notes: 'Notes';
+    summary "S"
+    link https://example.com
+    include *
+    exclude customer
+    autoLayout TopBottom
+    autoLayout LeftRight 120
+    autoLayout BottomTop 120 110
+    autoLayout RightLeft
+    style * {
+      color muted
+    }
+    group 'Backend' {
+      include shop.*
+    }
+    rank same { a, b.c }
+    rank min { a }
+    rank max { a }
+    rank source { a }
+    rank sink { a }
+    global predicate common
+    global style theme
+    ;
+  }
+}
+
+---
+
+(source_file
+  (views_block
+    (view_declaration
+      name: (identifier)
+      (tags
+        (tag_ref
+          (identifier)))
+      (string)
+      (string)
+      (string)
+      (string)
+      (string)
+      (string)
+      (link_property
+        (uri_with_schema))
+      (include_statement
+        (wildcard))
+      (exclude_statement
+        (element_ref
+          (fqn_ref
+            (identifier))))
+      (auto_layout)
+      (auto_layout
+        (number))
+      (auto_layout
+        (number)
+        (number))
+      (auto_layout)
+      (view_style_rule
+        (wildcard)
+        (identifier))
+      (view_group
+        (string)
+        (include_statement
+          (element_ref
+            (descendant_ref
+              (fqn_ref
+                (identifier))))))
+      (view_rank
+        (fqn_ref
+          (identifier))
+        (fqn_ref
+          (identifier)
+          (identifier)))
+      (view_rank
+        (fqn_ref
+          (identifier)))
+      (view_rank
+        (fqn_ref
+          (identifier)))
+      (view_rank
+        (fqn_ref
+          (identifier)))
+      (view_rank
+        (fqn_ref
+          (identifier)))
+      (global_ref
+        (identifier))
+      (global_ref
+        (identifier)))))
+
+==========================
+everything in a view group
+==========================
+
+views {
+  view index {
+    group {
+      #overview
+      title 'T'
+      description: "D"
+      technology 'Go';
+      notation 'N'
+      notes: 'Notes';
+      summary "S"
+      link https://example.com
+      include *
+      exclude customer
+      autoLayout TopBottom
+      style shop { color muted }
+      group 'Inner' { }
+      rank same { a, b }
+      global style theme
+    }
+  }
+}
+
+---
+
+(source_file
+  (views_block
+    (view_declaration
+      name: (identifier)
+      (view_group
+        (tags
+          (tag_ref
+            (identifier)))
+        (string)
+        (string)
+        (string)
+        (string)
+        (string)
+        (string)
+        (link_property
+          (uri_with_schema))
+        (include_statement
+          (wildcard))
+        (exclude_statement
+          (element_ref
+            (fqn_ref
+              (identifier))))
+        (auto_layout)
+        (view_style_rule
+          (fqn_ref
+            (identifier))
+          (identifier))
+        (view_group
+          (string))
+        (view_rank
+          (fqn_ref
+            (identifier))
+          (fqn_ref
+            (identifier)))
+        (global_ref
+          (identifier))))))
+
+========================
+predicates over elements
+========================
+
+views {
+  view index {
+    include *, shop, shop.api, shop.*, shop.**, shop._
+    include element.kind = system
+    include element.kind == system
+    include element.tag != #deprecated
+    exclude element.tag !== #deprecated
+    exclude *
+    exclude shop.*
+  }
+}
+
+---
+
+(source_file
+  (views_block
+    (view_declaration
+      name: (identifier)
+      (include_statement
+        (wildcard)
+        (element_ref
+          (fqn_ref
+            (identifier)))
+        (element_ref
+          (fqn_ref
+            (identifier)
+            (identifier)))
+        (element_ref
+          (descendant_ref
+            (fqn_ref
+              (identifier))))
+        (element_ref
+          (descendant_ref
+            (fqn_ref
+              (identifier))))
+        (element_ref
+          (descendant_ref
+            (fqn_ref
+              (identifier)))))
+      (include_statement
+        (element_filter
+          (identifier)))
+      (include_statement
+        (element_filter
+          (identifier)))
+      (include_statement
+        (element_filter
+          (tag_ref
+            (identifier))))
+      (exclude_statement
+        (element_filter
+          (tag_ref
+            (identifier))))
+      (exclude_statement
+        (wildcard))
+      (exclude_statement
+        (element_ref
+          (descendant_ref
+            (fqn_ref
+              (identifier))))))))
+
+=========================
+predicates over relations
+=========================
+
+views {
+  view index {
+    include -> shop
+    include shop ->
+    include shop -> payments
+    include shop <-> payments
+    include -> shop ->
+    include * -> payments.*
+    include element.kind = system -> *
+    exclude * -> *
+  }
+}
+
+---
+
+(source_file
+  (views_block
+    (view_declaration
+      name: (identifier)
+      (include_statement
+        (relation_expression
+          (element_ref
+            (fqn_ref
+              (identifier)))))
+      (include_statement
+        (relation_expression
+          (element_ref
+            (fqn_ref
+              (identifier)))))
+      (include_statement
+        (relation_expression
+          (element_ref
+            (fqn_ref
+              (identifier)))
+          (element_ref
+            (fqn_ref
+              (identifier)))))
+      (include_statement
+        (relation_expression
+          (element_ref
+            (fqn_ref
+              (identifier)))
+          (element_ref
+            (fqn_ref
+              (identifier)))))
+      (include_statement
+        (relation_expression
+          (relation_expression
+            (element_ref
+              (fqn_ref
+                (identifier))))))
+      (include_statement
+        (relation_expression
+          (wildcard)
+          (element_ref
+            (descendant_ref
+              (fqn_ref
+                (identifier))))))
+      (include_statement
+        (relation_expression
+          (element_filter
+            (identifier))
+          (wildcard)))
+      (exclude_statement
+        (relation_expression
+          (wildcard)
+          (wildcard))))))
+
+==========
+conditions
+==========
+
+views {
+  view index {
+    include * where tag is #critical
+    include * where tag is not #critical
+    include * where kind is system
+    include * where source.tag = #a and target.tag != #b
+    include * where source.kind == system or target.kind !== actor
+    include * where not tag is #a
+    include * where not not tag is #a
+    include * where not (tag is #a and kind is b)
+    include * where not (tag is #a or kind is b)
+    include * where tag is #a and tag is #b and not tag is #c
+    include * where (tag is #a or tag is #b) and tag is #c
+    include * where tag is #a or tag is #b or not tag is #c
+    include * where tag is #a and tag is #b or tag is #c
+    exclude * where tag is #old
+  }
+}
+
+---
+
+(source_file
+  (views_block
+    (view_declaration
+      name: (identifier)
+      (include_statement
+        (wildcard)
+        (where_clause
+          (where_condition
+            (tag_ref
+              (identifier)))))
+      (include_statement
+        (wildcard)
+        (where_clause
+          (where_condition
+            (tag_ref
+              (identifier)))))
+      (include_statement
+        (wildcard)
+        (where_clause
+          (where_condition
+            (identifier))))
+      (include_statement
+        (wildcard)
+        (where_clause
+          (where_and
+            (where_condition
+              (tag_ref
+                (identifier)))
+            (where_condition
+              (tag_ref
+                (identifier))))))
+      (include_statement
+        (wildcard)
+        (where_clause
+          (where_or
+            (where_condition
+              (identifier))
+            (where_condition
+              (identifier)))))
+      (include_statement
+        (wildcard)
+        (where_clause
+          (where_not
+            (where_condition
+              (tag_ref
+                (identifier))))))
+      (include_statement
+        (wildcard)
+        (where_clause
+          (where_not
+            (where_not
+              (where_condition
+                (tag_ref
+                  (identifier)))))))
+      (include_statement
+        (wildcard)
+        (where_clause
+          (where_not
+            (where_and
+              (where_condition
+                (tag_ref
+                  (identifier)))
+              (where_condition
+                (identifier))))))
+      (include_statement
+        (wildcard)
+        (where_clause
+          (where_not
+            (where_or
+              (where_condition
+                (tag_ref
+                  (identifier)))
+              (where_condition
+                (identifier))))))
+      (include_statement
+        (wildcard)
+        (where_clause
+          (where_and
+            (where_and
+              (where_condition
+                (tag_ref
+                  (identifier)))
+              (where_condition
+                (tag_ref
+                  (identifier))))
+            (where_not
+              (where_condition
+                (tag_ref
+                  (identifier)))))))
+      (include_statement
+        (wildcard)
+        (where_clause
+          (where_and
+            (where_or
+              (where_condition
+                (tag_ref
+                  (identifier)))
+              (where_condition
+                (tag_ref
+                  (identifier))))
+            (where_condition
+              (tag_ref
+                (identifier))))))
+      (include_statement
+        (wildcard)
+        (where_clause
+          (where_or
+            (where_or
+              (where_condition
+                (tag_ref
+                  (identifier)))
+              (where_condition
+                (tag_ref
+                  (identifier))))
+            (where_not
+              (where_condition
+                (tag_ref
+                  (identifier)))))))
+      (include_statement
+        (wildcard)
+        (where_clause
+          (where_or
+            (where_and
+              (where_condition
+                (tag_ref
+                  (identifier)))
+              (where_condition
+                (tag_ref
+                  (identifier))))
+            (where_condition
+              (tag_ref
+                (identifier))))))
+      (exclude_statement
+        (wildcard)
+        (where_clause
+          (where_condition
+            (tag_ref
+              (identifier))))))))
+
+========================
+overrides of a predicate
+========================
+
+views {
+  view index {
+    include shop with {
+      color primary
+      shape cylinder;
+      border: dashed
+      opacity 25%
+      icon tech:postgresql
+      iconColor #ff00aa
+      iconSize lg
+      iconPosition: left;
+      multiple true
+      size 3
+      padding none
+      textSize sm
+      line dotted
+      head diamond
+      tail rgb(1, 2, 3)
+      title 'T'
+      description https://example.com/a
+      technology ./icons/a.svg
+      notation @icons/a.svg
+      notes rgba(1 2 3 0.5)
+      summary 'S'
+    }
+    exclude shop with {
+      color red
+    }
+    include shop where kind is system with {
+      color red
+    }
+  }
+}
+
+---
+
+(source_file
+  (views_block
+    (view_declaration
+      name: (identifier)
+      (include_statement
+        (element_ref
+          (fqn_ref
+            (identifier)))
+        (with_clause
+          (identifier)
+          (identifier)
+          (identifier)
+          (percentage)
+          (lib_icon)
+          (hex_color
+            (hex_digits))
+          (identifier)
+          (identifier)
+          (boolean)
+          (number)
+          (identifier)
+          (identifier)
+          (identifier)
+          (rgb_color
+            (number)
+            (number)
+            (number))
+          (string)
+          (uri_with_schema)
+          (uri_relative)
+          (uri_alias)
+          (rgba_color
+            (number)
+            (number)
+            (number)
+            (float))
+          (string)))
+      (exclude_statement
+        (element_ref
+          (fqn_ref
+            (identifier)))
+        (with_clause
+          (identifier)))
+      (include_statement
+        (element_ref
+          (fqn_ref
+            (identifier)))
+        (where_clause
+          (where_condition
+            (identifier)))
+        (with_clause
+          (identifier))))))
+
+===========
+style rules
+===========
+
+views {
+  view index {
+    style *, shop, shop.*, element.tag = #critical {
+      color primary
+      shape cylinder;
+      border: dashed
+      opacity 25%
+      icon tech:postgresql
+      iconColor #ff00aa
+      iconSize lg
+      iconPosition: left;
+      multiple true
+      size 3
+      padding none
+      textSize sm
+      line dotted
+      head diamond
+      tail rgb(1, 2, 3)
+      title 'T'
+      description https://example.com/a
+      technology ./icons/a.svg
+      notation @icons/a.svg
+      notes rgba(1 2 3 0.5)
+      summary 'S'
+    }
+  }
+}
+
+---
+
+(source_file
+  (views_block
+    (view_declaration
+      name: (identifier)
+      (view_style_rule
+        (wildcard)
+        (fqn_ref
+          (identifier))
+        (descendant_ref
+          (fqn_ref
+            (identifier)))
+        (element_filter
+          (tag_ref
+            (identifier)))
+        (identifier)
+        (identifier)
+        (identifier)
+        (percentage)
+        (lib_icon)
+        (hex_color
+          (hex_digits))
+        (identifier)
+        (identifier)
+        (boolean)
+        (number)
+        (identifier)
+        (identifier)
+        (identifier)
+        (rgb_color
+          (number)
+          (number)
+          (number))
+        (string)
+        (uri_with_schema)
+        (uri_relative)
+        (uri_alias)
+        (rgba_color
+          (number)
+          (number)
+          (number)
+          (float))
+        (string)))))
+
+============================
+everything in a dynamic view
+============================
+
+views {
+  dynamic view checkout of shop extends base {
+    #flow
+    title 'T'
+    description: "D"
+    technology 'Go';
+    notation 'N'
+    notes: 'Notes';
+    summary "S"
+    link https://example.com
+    variant 'sequence'
+    customer -> shop.api 'orders' #happy {
+      #v2
+      title 'T'
+      description: "D"
+      technology 'Go';
+      notation 'N'
+      notes: 'Notes';
+      summary "S"
+      link https://example.com
+      navigateTo payment
+      style { line solid }
+      metadata { sla '1s' }
+    }
+    customer <- shop.api
+    parallel {
+      shop -> payments
+      shop -> stock
+    }
+    par {
+      shop -> mail
+    }
+    include shop
+    exclude mail
+    autoLayout LeftRight
+    style shop { color green }
+    group 'Shop' { include shop.* }
+    global style theme
+    ;
+  }
+}
+
+---
+
+(source_file
+  (views_block
+    (dynamic_view_declaration
+      name: (identifier)
+      (fqn_ref
+        (identifier))
+      extends: (identifier)
+      (tags
+        (tag_ref
+          (identifier)))
+      (string)
+      (string)
+      (string)
+      (string)
+      (string)
+      (string)
+      (link_property
+        (uri_with_schema))
+      (variant_property
+        (string))
+      (dynamic_step
+        (fqn_ref
+          (identifier))
+        (fqn_ref
+          (identifier)
+          (identifier))
+        (string)
+        (tags
+          (tag_ref
+            (identifier)))
+        (tags
+          (tag_ref
+            (identifier)))
+        (string)
+        (string)
+        (string)
+        (string)
+        (string)
+        (string)
+        (link_property
+          (uri_with_schema))
+        (navigate_to
+          (identifier))
+        (style_block
+          (identifier))
+        (metadata_block
+          (metadata_entry
+            key: (identifier)
+            (string))))
+      (dynamic_step
+        (fqn_ref
+          (identifier))
+        (fqn_ref
+          (identifier)
+          (identifier)))
+      (parallel_block
+        (dynamic_step
+          (fqn_ref
+            (identifier))
+          (fqn_ref
+            (identifier)))
+        (dynamic_step
+          (fqn_ref
+            (identifier))
+          (fqn_ref
+            (identifier))))
+      (parallel_block
+        (dynamic_step
+          (fqn_ref
+            (identifier))
+          (fqn_ref
+            (identifier))))
+      (include_statement
+        (element_ref
+          (fqn_ref
+            (identifier))))
+      (exclude_statement
+        (element_ref
+          (fqn_ref
+            (identifier))))
+      (auto_layout)
+      (view_style_rule
+        (fqn_ref
+          (identifier))
+        (identifier))
+      (view_group
+        (string)
+        (include_statement
+          (element_ref
+            (descendant_ref
+              (fqn_ref
+                (identifier))))))
+      (global_ref
+        (identifier)))))

@@ -28,3 +28,9 @@ jobs:
 
       - name: Corpus
         run: npm test
+
+      - name: The corpus covers the grammar
+        run: npm run test:coverage
+
+      - name: Files of the LikeC4 repository
+        run: npm run test:upstream
